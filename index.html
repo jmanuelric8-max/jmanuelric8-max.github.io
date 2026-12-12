@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jesús — Software, Graphics &amp; AI Engineering</title>
   <meta name="description" content="Portafolio interactivo de Jesús (jmanuelric8-max): WebGL2, GLSL Shaders, IA en el navegador, Sistemas y Seguridad Web." />
+  
+  <!-- Directivas anti-caché para asegurar contenido fresco -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -54,7 +60,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#proyectos" class="btn btn-primary" data-i18n="hero.cta">Explorar los 13 proyectos</a>
+          <a href="#proyectos" class="btn btn-primary" data-i18n="hero.cta">Explorar proyectos desarrollados</a>
           <a href="https://github.com/jmanuelric8-max" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="hero.ctaGh">
             Ver perfil de GitHub
           </a>
@@ -73,7 +79,7 @@
           <input
             id="cli-input"
             type="text"
-            placeholder="Escribe 'help', 'whoami', 'open gargantua'..."
+            placeholder="Escribe 'help', 'whoami', 'open soundstage'..."
             autocomplete="off"
             spellcheck="false"
           />
@@ -83,7 +89,7 @@
 
     <div class="container hero-stats" aria-label="Estadísticas de GitHub en vivo">
       <div class="h-stat">
-        <strong id="gh-repos">13+</strong>
+        <strong id="gh-repos">20</strong>
         <span data-i18n="stats.repos">Repositorios Públicos</span>
       </div>
       <div class="h-stat">
@@ -91,7 +97,7 @@
         <span data-i18n="stats.stars">Estrellas GitHub</span>
       </div>
       <div class="h-stat">
-        <strong>12</strong>
+        <strong id="live-demos-count">16</strong>
         <span data-i18n="stats.demos">Demos Vivas en GPU / Web</span>
       </div>
       <div class="h-stat">
@@ -158,7 +164,7 @@
   <!-- Paleta de Comandos Ctrl+K -->
   <div id="cmd-backdrop" class="backdrop hidden"></div>
   <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Paleta de comandos rápida">
-    <input id="cmd-input" type="text" placeholder="Ir a proyecto o comando (ej. gargantua, quantum, bplus, github)..." autocomplete="off" />
+    <input id="cmd-input" type="text" placeholder="Ir a proyecto o comando (ej. gargantua, quantum, bplus, soundstage)..." autocomplete="off" />
     <ul id="cmd-results" class="cmd-results"></ul>
   </div>
 
@@ -169,6 +175,7 @@
     <div id="modal-content" class="modal-content"></div>
   </div>
 
-  <script type="module" src="./js/app.js"></script>
+  <!-- Script con versión anti-caché dinámica -->
+  <script type="module" src="./js/app.js?v=2.2"></script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 import { startConstellationBackground } from './constellation.js';
 import { PROJECTS } from './projectsData.js';
 
+// Lista de trabajo dinámica (arranca con los 17 preconfigurados)
+let ALL_PROJECTS = [...PROJECTS];
+
 const I18N = {
   es: {
     'nav.projects': 'Proyectos',
@@ -11,7 +14,7 @@ const I18N = {
     'hero.mid': 'hasta',
     'hero.hl2': 'motores SQL e IA local',
     'hero.sub': 'Soy Jesús. Desarrollo simulaciones físicas en GPU, motores de bases de datos, computación cuántica visual, herramientas de ciberseguridad y experiencias 3D que corren directo en el navegador.',
-    'hero.cta': 'Explorar los 13 proyectos',
+    'hero.cta': 'Explorar proyectos desarrollados',
     'hero.ctaGh': 'Ver perfil de GitHub',
     'stats.repos': 'Repositorios Públicos',
     'stats.stars': 'Estrellas GitHub',
@@ -40,7 +43,7 @@ const I18N = {
     'hero.mid': 'to',
     'hero.hl2': 'SQL engines & local AI',
     'hero.sub': 'I am Jesús. I build GPU physics simulations, database engines, visual quantum computing, cybersecurity tools, and 3D experiences that run directly in the browser.',
-    'hero.cta': 'Explore all 13 projects',
+    'hero.cta': 'Explore engineered projects',
     'hero.ctaGh': 'View GitHub Profile',
     'stats.repos': 'Public Repositories',
     'stats.stars': 'GitHub Stars',
@@ -67,6 +70,7 @@ startConstellationBackground(bgCanvas);
 
 const ghReposEl = document.getElementById('gh-repos');
 const ghStarsEl = document.getElementById('gh-stars');
+const liveDemosEl = document.getElementById('live-demos-count');
 const projectsCountEl = document.getElementById('projects-count');
 const projectSearchEl = document.getElementById('project-search');
 const categoryBtns = document.querySelectorAll('.cat-btn');
@@ -108,6 +112,19 @@ function el(tag, props = {}, children = []) {
   return node;
 }
 
+function updateStatsCounters() {
+  const liveCount = ALL_PROJECTS.filter((p) => p.liveUrl).length;
+  if (liveDemosEl) liveDemosEl.textContent = String(liveCount);
+
+  const isEs = state.lang === 'es';
+  const ctaBtn = document.querySelector('[data-i18n="hero.cta"]');
+  if (ctaBtn) {
+    ctaBtn.textContent = isEs
+      ? `Explorar los ${ALL_PROJECTS.length} proyectos`
+      : `Explore all ${ALL_PROJECTS.length} projects`;
+  }
+}
+
 function applyLanguage(lang) {
   state.lang = lang === 'en' ? 'en' : 'es';
   document.documentElement.lang = state.lang;
@@ -124,11 +141,12 @@ function applyLanguage(lang) {
       : 'Filter by name or stack...';
 
   btnLang.textContent = state.lang === 'es' ? 'ES → EN' : 'EN → ES';
+  updateStatsCounters();
   renderProjects();
 }
 
 function openModal(proj) {
-  const copy = proj[state.lang];
+  const copy = proj[state.lang] || proj.es;
   const isEs = state.lang === 'es';
 
   const actions = [
@@ -188,8 +206,8 @@ function renderProjects() {
   const q = state.query.trim().toLowerCase();
   const isEs = state.lang === 'es';
 
-  const filtered = PROJECTS.filter((p) => {
-    const copy = p[state.lang];
+  const filtered = ALL_PROJECTS.filter((p) => {
+    const copy = p[state.lang] || p.es;
     const matchCat = state.category === 'all' || p.category === state.category;
     const matchQuery =
       !q ||
@@ -200,8 +218,8 @@ function renderProjects() {
   });
 
   projectsCountEl.textContent = isEs
-    ? `Mostrando ${filtered.length} de ${PROJECTS.length} proyectos desarrollados`
-    : `Showing ${filtered.length} of ${PROJECTS.length} engineered projects`;
+    ? `Mostrando ${filtered.length} de ${ALL_PROJECTS.length} proyectos desarrollados`
+    : `Showing ${filtered.length} of ${ALL_PROJECTS.length} engineered projects`;
 
   if (!filtered.length) {
     projectsGridEl.replaceChildren(
@@ -214,7 +232,7 @@ function renderProjects() {
   }
 
   const cards = filtered.map((proj) => {
-    const copy = proj[state.lang];
+    const copy = proj[state.lang] || proj.es;
     const title = el('h3', { text: proj.name });
     title.addEventListener('click', () => openModal(proj));
 
@@ -304,7 +322,7 @@ function runCliCommand(raw) {
   }
 
   if (cmd === 'projects') {
-    printCli(PROJECTS.map((p) => p.id).join(' · '), 'ok');
+    printCli(ALL_PROJECTS.map((p) => p.id).join(' · '), 'ok');
     return;
   }
 
@@ -319,7 +337,7 @@ function runCliCommand(raw) {
   }
 
   if (cmd === 'open') {
-    const found = PROJECTS.find(
+    const found = ALL_PROJECTS.find(
       (p) => p.id.includes(arg) || p.name.toLowerCase().includes(arg)
     );
     if (!found) {
@@ -361,7 +379,7 @@ function closeCmdPalette() {
 
 function renderCmdResults(query) {
   const q = query.trim().toLowerCase();
-  const matches = PROJECTS.filter(
+  const matches = ALL_PROJECTS.filter(
     (p) =>
       !q ||
       p.name.toLowerCase().includes(q) ||
@@ -391,18 +409,63 @@ btnLang.addEventListener('click', () => {
   applyLanguage(state.lang === 'es' ? 'en' : 'es');
 });
 
-async function loadLiveGitHubStats() {
+// AUTODESCUBRIMIENTO EN TIEMPO REAL CON GITHUB API (OPCIÓN 2)
+async function syncProjectsWithGitHub() {
   try {
-    const res = await fetch('https://api.github.com/users/jmanuelric8-max/repos?per_page=100');
+    const res = await fetch('https://api.github.com/users/jmanuelric8-max/repos?per_page=100&sort=created&direction=desc');
     if (!res.ok) return;
     const repos = await res.json();
     if (!Array.isArray(repos)) return;
 
-    ghReposEl.textContent = String(repos.length);
+    // Actualizar contadores de repos y estrellas
+    if (ghReposEl) ghReposEl.textContent = String(repos.length);
     const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-    ghStarsEl.textContent = String(totalStars);
-  } catch {
-    // Mantiene conteo por defecto
+    if (ghStarsEl) ghStarsEl.textContent = String(totalStars);
+
+    const ignoredRepos = new Set(['jmanuelric8-max.github.io', 'jmanuelric8-max', 'jesusrsc-toys']);
+    const registeredIds = new Set(ALL_PROJECTS.map((p) => p.id));
+    let newProjectsFound = 0;
+
+    repos.forEach((repo) => {
+      const slug = repo.name.toLowerCase();
+      const isAlreadyRegistered =
+        registeredIds.has(slug) ||
+        ALL_PROJECTS.some((p) => p.repoUrl && p.repoUrl.toLowerCase().includes(slug));
+
+      // Si subiste un proyecto nuevo a GitHub que aún no está en el catálogo, agrégalo al vuelo
+      if (!isAlreadyRegistered && !ignoredRepos.has(slug)) {
+        ALL_PROJECTS.push({
+          id: slug,
+          name: repo.name.replace(/[-_]/g, ' ').toUpperCase(),
+          category: 'gpu',
+          flagship: false,
+          es: {
+            shortDesc: repo.description || 'Nuevo proyecto de ingeniería de software y gráficos.',
+            purpose: 'Proyecto sincronizado automáticamente desde GitHub API.',
+            architecture: 'Desarrollado en JavaScript moderno, Three.js / Canvas y desplegado en GitHub Pages.'
+          },
+          en: {
+            shortDesc: repo.description || 'New software and graphics engineering project.',
+            purpose: 'Project automatically discovered via live GitHub API sync.',
+            architecture: 'Built with modern JavaScript, Three.js / Canvas, and deployed on GitHub Pages.'
+          },
+          stack: repo.topics && repo.topics.length ? repo.topics : ['JavaScript', 'WebGL', 'GitHub Pages'],
+          liveUrl: `https://jmanuelric8-max.github.io/${repo.name}/`,
+          repoUrl: repo.html_url
+        });
+        registeredIds.add(slug);
+        newProjectsFound++;
+      }
+    });
+
+    if (newProjectsFound > 0) {
+      printCli(`GitHub Sync: ¡${newProjectsFound} nuevo(s) proyecto(s) autodescubiertos!`, 'ok');
+    }
+
+    updateStatsCounters();
+    renderProjects();
+  } catch (err) {
+    console.warn('Modo offline / límite de GitHub API. Usando catálogo estático:', err);
   }
 }
 
@@ -434,9 +497,11 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Mensaje inicial en terminal
-printCli('Sistema inicializado. 13 proyectos indexados.', 'ok');
-printCli('Escribe "help" o prueba "open gargantua".');
-
+// Inicialización de arranque
 applyLanguage('es');
-loadLiveGitHubStats();
+updateStatsCounters();
+printCli(`Sistema inicializado. ${ALL_PROJECTS.length} proyectos indexados en memoria.`, 'ok');
+printCli('Escribe "help" o prueba "open soundstage".');
+
+// Disparo en segundo plano de sincronización con GitHub API
+syncProjectsWithGitHub();

@@ -1,5 +1,6 @@
 /**
  * Catálogo oficial bilingüe (ES / EN) de Jesús (jmanuelric8-max)
+ * Total: 17 proyectos de ingeniería desplegados
  */
 
 export const PROJECTS = [
@@ -249,5 +250,81 @@ export const PROJECTS = [
     stack: ['HTML5', 'CSS3 Grid', 'Vanilla JS', 'localStorage'],
     liveUrl: 'https://jmanuelric8-max.github.io/kinetik-store/',
     repoUrl: 'https://github.com/jmanuelric8-max/kinetik-store'
+  },
+  {
+    id: 'terrapulse',
+    name: 'TerraPulse 3D',
+    category: 'gpu',
+    flagship: true,
+    es: {
+      shortDesc: 'Globo terráqueo 3D táctico con telemetría en vivo de sismos USGS, órbita de la ISS y clima espacial NOAA.',
+      purpose: 'Visualizador geoespacial táctico que unifica múltiples APIs científicas en un canvas WebGL cinemático.',
+      architecture: 'Three.js (esfera PBR con shaders de atmósfera y relieve), Fetch API asíncrono con fallback resiliente y proyecciones esféricas ECEF.'
+    },
+    en: {
+      shortDesc: 'Tactical 3D Earth globe with live USGS earthquakes, ISS orbital tracking, and NOAA solar weather.',
+      purpose: 'Tactical geospatial visualizer unifying multiple scientific APIs into a cinematic WebGL canvas.',
+      architecture: 'Three.js (PBR Earth with custom atmosphere/bump shaders), resilient async Fetch API, and ECEF coordinate transforms.'
+    },
+    stack: ['Three.js', 'WebGL', 'GeoJSON', 'USGS API', 'Space Weather API'],
+    liveUrl: 'https://jmanuelric8-max.github.io/terrapulse-3d/',
+    repoUrl: 'https://github.com/jmanuelric8-max/terrapulse-3d'
+  },
+  {
+    id: 'evodrive',
+    name: 'EvoDrive AI',
+    category: 'ai',
+    flagship: true,
+    es: {
+      shortDesc: 'Simulador de conducción autónoma con redes neuronales Feedforward y algoritmo genético de evolución.',
+      purpose: 'Demuestra el aprendizaje de agentes autónomos por selección natural y mutación sin librerías de Machine Learning externas.',
+      architecture: 'Red neuronal multicapa y algoritmo genético desde cero en Vanilla JS, raycasting 2D para sensores LiDaR y física de chasis.'
+    },
+    en: {
+      shortDesc: 'Autonomous vehicle simulator driven by feedforward neural networks and genetic evolutionary algorithms.',
+      purpose: 'Demonstrates autonomous agent navigation trained through natural selection and mutation without external ML libraries.',
+      architecture: 'Custom multi-layer perceptron and genetic algorithm in Vanilla JS, 2D raycasting LiDAR simulation, and car physics.'
+    },
+    stack: ['Neural Networks', 'Genetic Algorithms', 'Canvas 2D', 'Vanilla JS'],
+    liveUrl: 'https://jmanuelric8-max.github.io/evodrive-ai/',
+    repoUrl: 'https://github.com/jmanuelric8-max/evodrive-ai'
+  },
+  {
+    id: 'skyforge',
+    name: 'SkyForge 3D',
+    category: 'gpu',
+    flagship: true,
+    es: {
+      shortDesc: 'Simulador de caza supersónico militar con aerodinámica 6-DoF, terreno procedural FBM y HUD colimado.',
+      purpose: 'Laboratorio de física aeronáutica en tiempo real con ecuaciones de sustentación, arrastre y Mach en espacio 3D continuo.',
+      architecture: 'Three.js, integración física Euler/Verlet 6-DoF, generación procedural de terreno mediante Fractional Brownian Motion y Canvas HUD óptico.'
+    },
+    en: {
+      shortDesc: 'Supersonic fighter jet flight simulator with 6-DoF aerodynamics, procedural FBM terrain, and collimated HUD.',
+      purpose: 'Real-time aeronautical physics lab calculating lift, drag, and Mach dynamics in continuous 3D space.',
+      architecture: 'Three.js, 6-DoF flight dynamics integration, procedural heightmap generation via Fractional Brownian Motion, and optical HUD.'
+    },
+    stack: ['Three.js', 'Aerodynamics 6-DoF', 'Procedural FBM', 'Collimated HUD'],
+    liveUrl: 'https://jmanuelric8-max.github.io/skyforge-3d/',
+    repoUrl: 'https://github.com/jmanuelric8-max/skyforge-3d'
+  },
+  {
+    id: 'soundstage',
+    name: 'SoundStage 3D',
+    category: 'gpu',
+    flagship: true,
+    es: {
+      shortDesc: 'Piano de cola holográfico 3D con cascada de notas luminosas y sintetizador acústico DSP.',
+      purpose: 'Simulador musical interactivo estilo Synthesia con interpretación en vivo por teclado PC y canciones icónicas.',
+      architecture: 'Three.js (geometría de 88 teclas, PBR y partículas), Web Audio API (síntesis aditiva con inarmonicidad de cuerda y reverb por convolución) y ES Modules.'
+    },
+    en: {
+      shortDesc: 'Holographic 3D grand piano featuring falling note cascades and real-time DSP acoustic synthesis.',
+      purpose: 'Interactive Synthesia-style music visualizer supporting live PC keyboard playing and iconic automated tracks.',
+      architecture: 'Three.js (88-key parametric mesh, PBR and particle sparks), Web Audio API (additive harmonic synthesis with string stiffness and convolution reverb), and ES Modules.'
+    },
+    stack: ['Three.js', 'Web Audio API', 'DSP Synthesis', 'PBR Shading', 'Vanilla JS'],
+    liveUrl: 'https://jmanuelric8-max.github.io/soundstage-3d/',
+    repoUrl: 'https://github.com/jmanuelric8-max/soundstage-3d'
   }
 ];
