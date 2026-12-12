@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesús — Software, Graphics &amp; AI Engineering</title>
+  <meta name="description" content="Portafolio interactivo de Jesús (jmanuelric8-max): WebGL2, GLSL Shaders, IA en el navegador, Sistemas y Seguridad Web." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">JR</span>
+        <span>jmanuelric8-max</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#arquitectura" data-i18n="nav.pillars">Especialidades</a>
+        <a href="https://github.com/jmanuelric8-max" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button id="btn-cmd-k" class="tool-pill" type="button" title="Paleta de comandos (Ctrl+K)">
+          <span>Buscar</span> <kbd>Ctrl+K</kbd>
+        </button>
+        <button id="btn-lang" class="tool-pill lang-pill" type="button" title="Switch language">
+          ES / EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section + Terminal Interactiva -->
+  <section class="hero">
+    <div class="container hero-layout">
+      <div class="hero-content">
+        <span class="hero-pill" data-i18n="hero.pill">INGENIERÍA DE SOFTWARE · GRÁFICOS GPU · IA</span>
+        <h1>
+          <span data-i18n="hero.prefix">Construyo sistemas desde cero: desde</span>
+          <span class="grad-text" data-i18n="hero.hl1">agujeros negros en GLSL</span>
+          <span data-i18n="hero.mid">hasta</span>
+          <span class="grad-text" data-i18n="hero.hl2">motores SQL e IA local</span>.
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">
+          Soy Jesús. Desarrollo simulaciones físicas en GPU, motores de bases de datos, computación cuántica visual, herramientas de ciberseguridad y experiencias 3D que corren directo en el navegador.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary" data-i18n="hero.cta">Explorar los 13 proyectos</a>
+          <a href="https://github.com/jmanuelric8-max" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="hero.ctaGh">
+            Ver perfil de GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Mini Terminal Interactiva -->
+      <aside class="cli-card" aria-label="Terminal interactiva de portafolio">
+        <div class="cli-topbar">
+          <div class="cli-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="cli-title">jesus@lab:~</span>
+        </div>
+        <div id="cli-output" class="cli-output" aria-live="polite"></div>
+        <form id="cli-form" class="cli-form">
+          <span class="cli-prompt">$</span>
+          <input
+            id="cli-input"
+            type="text"
+            placeholder="Escribe 'help', 'whoami', 'open gargantua'..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </form>
+      </aside>
+    </div>
+
+    <div class="container hero-stats" aria-label="Estadísticas de GitHub en vivo">
+      <div class="h-stat">
+        <strong id="gh-repos">13+</strong>
+        <span data-i18n="stats.repos">Repositorios Públicos</span>
+      </div>
+      <div class="h-stat">
+        <strong id="gh-stars">—</strong>
+        <span data-i18n="stats.stars">Estrellas GitHub</span>
+      </div>
+      <div class="h-stat">
+        <strong>12</strong>
+        <span data-i18n="stats.demos">Demos Vivas en GPU / Web</span>
+      </div>
+      <div class="h-stat">
+        <strong>0</strong>
+        <span data-i18n="stats.templates">Plantillas genéricas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <section id="arquitectura" class="pillars-section">
+    <div class="container pillars-grid">
+      <article class="pillar-card">
+        <span class="pillar-tag">01 · GPU &amp; 3D</span>
+        <h3 data-i18n="pillars.t1">WebGL2, GLSL &amp; Three.js</h3>
+        <p data-i18n="pillars.d1">Raytracing relativista de Schwarzschild, solvers Navier-Stokes en framebuffers ping-pong y física orbital N-Body.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-tag">02 · CS &amp; DATA</span>
+        <h3 data-i18n="pillars.t2">Motores, Compiladores &amp; Algoritmos</h3>
+        <p data-i18n="pillars.d2">Lexers/Parsers SQL propios, Árboles B+, simuladores cuánticos complejos, Binary Min-Heaps y layouts Treemap.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-tag">03 · AI &amp; APPSEC</span>
+        <h3 data-i18n="pillars.t3">Edge AI, WebRTC &amp; Seguridad</h3>
+        <p data-i18n="pillars.d3">Modelos ONNX en Web Workers, MediaPipe en WASM, audio binaural HRTF P2P, defensa anti-SSRF y análisis CVE.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Catálogo de Proyectos -->
+  <main id="proyectos" class="projects-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="sec.title">Laboratorio de Proyectos</h2>
+          <p id="projects-count" class="muted">Cargando catálogo...</p>
+        </div>
+
+        <div class="filter-controls">
+          <input id="project-search" type="search" placeholder="Filtrar por nombre o tecnología..." aria-label="Filtrar proyectos" />
+        </div>
+      </div>
+
+      <div id="category-tabs" class="category-tabs" role="group" aria-label="Categorías de proyectos">
+        <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat.all">Todos</button>
+        <button type="button" class="cat-btn" data-cat="gpu" data-i18n="cat.gpu">GPU &amp; Gráficos 3D</button>
+        <button type="button" class="cat-btn" data-cat="cs" data-i18n="cat.cs">Sistemas &amp; Ciencia</button>
+        <button type="button" class="cat-btn" data-cat="ai" data-i18n="cat.ai">IA &amp; Multimodal</button>
+        <button type="button" class="cat-btn" data-cat="web" data-i18n="cat.web">Seguridad &amp; Web</button>
+      </div>
+
+      <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Jesús (jmanuelric8-max)</strong> · <span data-i18n="footer.role">Ingeniería de Software, Gráficos y Sistemas</span></p>
+      <a href="https://github.com/jmanuelric8-max" target="_blank" rel="noopener noreferrer">github.com/jmanuelric8-max</a>
+    </div>
+  </footer>
+
+  <!-- Paleta de Comandos Ctrl+K -->
+  <div id="cmd-backdrop" class="backdrop hidden"></div>
+  <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Paleta de comandos rápida">
+    <input id="cmd-input" type="text" placeholder="Ir a proyecto o comando (ej. gargantua, quantum, bplus, github)..." autocomplete="off" />
+    <ul id="cmd-results" class="cmd-results"></ul>
+  </div>
+
+  <!-- Modal Detalle Técnico -->
+  <div id="modal-backdrop" class="backdrop hidden"></div>
+  <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+    <div id="modal-content" class="modal-content"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
